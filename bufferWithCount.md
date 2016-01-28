@@ -1,6 +1,6 @@
+```js
 import Most from "most";
 
-```js
 let buffer = curry((n, s$) => {
   return s$
     .loop((memo, item) => {
