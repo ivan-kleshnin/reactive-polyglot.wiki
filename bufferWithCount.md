@@ -1,7 +1,7 @@
 ```js
 import Most from "most";
 
-let buffer = curry((n, s$) => {
+let buffer = function (n, s$) {
   return s$
     .loop((memo, item) => {
       let value = takeLast(n, append(item, memo));
@@ -9,7 +9,7 @@ let buffer = curry((n, s$) => {
       return {seed, value};
     }, [])
     .filter(x => x.length == n)
-});
+};
 
 let s$ = Most
   .periodic(100, 1)
