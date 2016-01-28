@@ -2,6 +2,7 @@
 import Most from "most";
 
 let add = (x, y) => x + y;
+let append = (x, xs) => xs.concat([x]);
 let takeLast = (n, xs) => xs.slice(-n, Infinity);
 
 let buffer = function (n, s$) {
