@@ -1,5 +1,6 @@
 import Most from "most";
 
+```js
 let buffer = curry((n, s$) => {
   return s$
     .loop((memo, item) => {
@@ -16,3 +17,10 @@ let s$ = Most
 
 buffer(3, s$)
   .observe(console.log);
+```
+
+```
+[0, 1, 2]
+[3, 4, 5]
+...
+```
