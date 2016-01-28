@@ -1,0 +1,18 @@
+import Most from "most";
+
+let buffer = curry((n, s$) => {
+  return s$
+    .loop((memo, item) => {
+      let value = takeLast(n, append(item, memo));
+      let seed = value.length == n ? [] : value;
+      return {seed, value};
+    }, [])
+    .filter(x => x.length == n)
+});
+
+let s$ = Most
+  .periodic(100, 1)
+  .scan(add, 0); // 0--1--2--...
+
+buffer(3, s$)
+  .observe(console.log);
