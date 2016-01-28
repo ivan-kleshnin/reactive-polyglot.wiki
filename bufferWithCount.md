@@ -1,6 +1,8 @@
 ```js
 import Most from "most";
 
+let add = (x, y) => x + y;
+
 let buffer = function (n, s$) {
   return s$
     .loop((memo, item) => {
